@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "current_feature": "xapi_keyword_relaxation",
+  "features": [
+    {
+      "id": "xapi_keyword_relaxation",
+      "title": "X API keyword query relaxation for multi-word topics",
+      "status": "done",
+      "acceptance": [
+        "search_x() returns results for multi-word topics without requiring exact phrase match",
+        "Query relaxes by dropping trailing tokens up to MAX_RELAXATION_ATTEMPTS=3",
+        "First relaxation that returns items stops and logs the compiled query",
+        "build_query() remains available for other callers with updated docstring"
+      ],
+      "implementation": ["scripts/lib/x_api.py"],
+      "tests": ["tests/test_x_api.py"]
+    }
+  ]
+}
