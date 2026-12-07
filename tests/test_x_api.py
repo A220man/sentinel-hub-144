@@ -50,12 +50,10 @@ def test_relaxations_full():
     """_relaxations yields full set then drops trailing tokens."""
     tokens = ["a", "b", "c", "d"]
     yields = list(_relaxations(tokens))
-    # MAX_RELAXATION_ATTEMPTS=3, so we get full + 3 relaxations = 4 yields
+    # MAX_RELAXATION_ATTEMPTS=3, so we get full + 2 relaxations = 3 yields
     assert yields[0] == ["a", "b", "c", "d"], f"First yield should be full set, got: {yields[0]}"
     assert yields[1] == ["a", "b", "c"], f"Second yield should drop last, got: {yields[1]}"
     assert yields[2] == ["a", "b"], f"Third yield should drop 2, got: {yields[2]}"
-    assert yields[3] == ["a"], f"Fourth yield should drop 3, got: {yields[3]}"
-
 
 def test_relaxations_min_one():
     """_relaxations never drops below 1 token even if topic is shorter."""

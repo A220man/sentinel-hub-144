@@ -76,10 +76,10 @@ def _relaxations(tokens: list[str]) -> list[list[str]]:
     MAX_RELAXATION_ATTEMPTS iterations.
 
     Example: tokens = ["a", "b", "c", "d"]
-    yields: ["a", "b", "c", "d"], ["a", "b", "c"], ["a", "b"], ["a"]
+    yields: ["a", "b", "c", "d"], ["a", "b", "c"], ["a", "b"]
     """
     n = len(tokens)
-    for attempt in range(MAX_RELAXATION_ATTEMPTS + 1):
+    for attempt in range(MAX_RELAXATION_ATTEMPTS):
         # Drop the last `attempt` tokens, but keep at least 1
         keep = n - attempt
         if keep < 1:
