@@ -161,14 +161,14 @@ def search_x(
         # No results – relax the query by dropping one trailing token
         attempt += 1
         relaxed = list(_relaxations(tokens))
-        if attempt > len(relaxed):
+        if attempt >= len(relaxed):
             # Exhausted all relaxations without results
             if emit:
                 logger.info(f"[xapi] no posts after {MAX_RELAXATION_ATTEMPTS} relaxations; loosening the keyword AND")
             return {"results": [], "query_info": {"topic": topic, "query": query, "relaxed": False}}
 
         # Use the next relaxed token set
-        query = _compile_keywords(relaxed[attempt - 1])
+        query = _compile_keywords(relaxed[attempt])
 
 
 def build_keyword_query(topic: str) -> str:
