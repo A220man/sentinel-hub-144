@@ -75,7 +75,7 @@ def _relaxations(tokens: list[str]) -> list[list[str]]:
     token, never dropping below one token. Capped at
     MAX_RELAXATION_ATTEMPTS iterations.
 
-    Example: tokens = ["a", "b", "c", "d"]
+    Example: tokens = ["a", "b", "c", "d"]\n\n    Two-token case: tokens = ["a", "b"] yields ["a", "b"], ["a"], ["a"]
     yields: ["a", "b", "c", "d"], ["a", "b", "c"], ["a", "b"]
     """
     n = len(tokens)
