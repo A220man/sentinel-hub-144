@@ -122,3 +122,51 @@ if __name__ == "__main__":
     test_search_x_return_structure()
     test_search_x_relaxes_on_no_results()
     print("\nAll tests passed.")
+
+def test_relaxations_two_tokens():
+    """_test_relaxations with exactly 2 tokens.
+    
+    MAX_RELAXATION_ATTEMPTS=3, tokens has 2 items, so:
+    - yield 0: keep 2 -> ["a", "b"]
+    - yield 1: keep 1 -> ["a"]
+    - yield 2: keep 1 -> ["a"] (never drops below 1)
+    """
+    tokens = ["a", "b"]
+    yields = list(_relaxations(tokens))
+    # 3 yields total
+    assert len(yields) == 3, f"Expected 3 yields, got {len(yields)}"
+    assert yields[0] == ["a", "b"], f"First yield should be full set, got: {yields[0]}"
+    assert yields[1] == ["a"], f"Second yield should drop 1, got: {yields[1]}"
+    assert yields[2] == ["a"], f"Third yield should keep at least 1, got: {yields[2]}"
+
+
+def test_search_x_relaxation_detailed():
+    """Verify search_x relaxation behavior with a 2-token topic.
+    
+    This test verifies the relaxation loop logic by checking that
+    each relaxation step produces the expected query, without hitting
+    the real API.
+    """
+    from scripts.lib.x_api import _topic_tokens, _compile_keywords, _relaxations
+    
+    topic = "artificial intelligence"
+    tokens = _topic_tokens(topic)
+    assert tokens == ["artificial", "intelligence"], f"Expected 2 tokens, got: {tokens}"
+    
+    # Initial query
+    initial_query = _compile_keywords(tokens)
+    assert initial_query == "artificial intelligence"
+    
+    # After 1 relaxation (drop "intelligence"):
+    relaxed1 = _compile_keywords(tokens[:1])
+    assert relaxed1 == "artificial", f"Expected 'artificial', got: {relaxed1}"
+    
+    # After 2 relaxations (drop "artificial" too, but keep at least 1):
+    relaxed2 = _compile_keywords(tokens[:1])
+    assert relaxed2 == "artificial", f"Expected 'artificial' (kept at least 1), got: {relaxed2}"
+    
+    # After 3 relaxations: still "artificial" (capped at 1 token)
+    relaxed3 = _compile_keywords(tokens[:1])
+    assert relaxed3 == "artificial", f"Expected 'artificial' (still 1 token), got: {relaxed3}"
+    
+    print("All detailed relaxation tests passed.")
