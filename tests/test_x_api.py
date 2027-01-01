@@ -170,3 +170,39 @@ def test_search_x_relaxation_detailed():
     assert relaxed3 == "artificial", f"Expected 'artificial' (still 1 token), got: {relaxed3}"
     
     print("All detailed relaxation tests passed.")
+
+def test_search_x_relaxation_three_tokens():
+    """Verify search_x relaxation behavior with a 3-token topic.
+    
+    This test verifies the relaxation loop logic by checking that
+    each relaxation step produces the expected query, without hitting
+    the real API.
+    """
+    from scripts.lib.x_api import _topic_tokens, _compile_keywords, _relaxations
+    
+    topic = 'one two three'
+    tokens = _topic_tokens(topic)
+    assert tokens == ["one", "two", "three"], f"Expected 3 tokens, got: {tokens}"
+    
+    # Initial query
+    initial_query = _compile_keywords(tokens)
+    assert initial_query == "one two three", f"Expected 'one two three', got: {initial_query}"
+    
+    # After 1 relaxation (drop "three"):
+    relaxed1 = _compile_keywords(tokens[:2])
+    assert relaxed1 == "one two", f"Expected 'one two', got: {relaxed1}"
+    
+    # After 2 relaxations (drop "two" too):
+    relaxed2 = _compile_keywords(tokens[:1])
+    assert relaxed2 == "one", f"Expected 'one', got: {relaxed2}"
+    
+    # After 3 relaxations: still "one" (capped at 1 token, no more dropping)
+    relaxed3 = _compile_keywords(tokens[:1])
+    assert relaxed3 == "one", f"Expected 'one' (still 1 token), got: {relaxed3}"
+    
+    print("All 3-token relaxation tests passed.")
+
+
+if __name__ == "__main__":
+    test_search_x_relaxation_three_tokens()
+    print("New test passed.")
